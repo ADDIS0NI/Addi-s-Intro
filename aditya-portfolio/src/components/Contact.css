@@ -76,6 +76,31 @@
   text-underline-offset: 4px;
 }
 
+@media (max-width: 640px) {
+  /* Room for descenders so "g" never touches the line below */
+  .contact-title {
+    line-height: 1.02;
+  }
+  .contact-line-indent {
+    padding-left: 0.6em;
+  }
+  .contact-body {
+    gap: 1.5rem;
+  }
+  .contact-actions {
+    width: 100%;
+  }
+  .contact-actions > * {
+    flex: 1 1 auto;
+  }
+  .contact-actions .btn {
+    width: 100%;
+  }
+  .contact-foot {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 .contact-giant {
   --wdth: 100;
   --wght: 800;

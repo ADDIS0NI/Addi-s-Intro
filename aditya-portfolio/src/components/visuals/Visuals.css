@@ -1,7 +1,7 @@
 /* Shared window chrome ------------------------------------------------------ */
 .vf {
   border-radius: 18px;
-  background: #f8faf5;
+  background: var(--card);
   border: 1.5px solid var(--ink);
   box-shadow: 14px 14px 0 var(--ink);
   overflow: hidden;
@@ -201,8 +201,8 @@
   overflow: visible;
   border-radius: 10px;
   background:
-    linear-gradient(rgba(20, 28, 23, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(20, 28, 23, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(rgba(27, 42, 32, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(27, 42, 32, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--paper);
 }
 
@@ -223,7 +223,7 @@
 
 .van-stop {
   fill: var(--carbon);
-  stroke: #f8faf5;
+  stroke: var(--card);
   stroke-width: 3;
 }
 

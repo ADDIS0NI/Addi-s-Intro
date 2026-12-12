@@ -84,7 +84,24 @@ export default function Projects() {
       });
 
       mm.add(`(max-width: 1023px) and ${MQ.motion}`, () => {
+        gsap.from('.work-intro-title .pc', {
+          yPercent: 115,
+          duration: 1.1,
+          ease: 'expo.out',
+          stagger: 0.03,
+          scrollTrigger: { trigger: '.work-intro', start: 'top 80%', once: true },
+        });
         gsap.utils.toArray('.pp', root.current).forEach((panel) => {
+          // The preview rises and settles as it comes into view.
+          gsap.from(panel.querySelector('.pp-visual'), {
+            y: 48,
+            scale: 0.94,
+            rotate: -1.5,
+            autoAlpha: 0,
+            duration: 1.2,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: panel, start: 'top 88%', once: true },
+          });
           gsap.from(panel.querySelectorAll('.pc'), {
             yPercent: 115,
             duration: 1,

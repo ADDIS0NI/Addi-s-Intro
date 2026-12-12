@@ -8,7 +8,7 @@
   padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter);
   clip-path: inset(0% 0% 0% 0%);
   background:
-    repeating-linear-gradient(to bottom, transparent 0 64px, rgba(238, 241, 234, 0.035) 64px 128px),
+    repeating-linear-gradient(to bottom, transparent 0 64px, rgba(246, 240, 227, 0.035) 64px 128px),
     var(--ink);
 }
 

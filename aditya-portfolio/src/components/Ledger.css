@@ -48,7 +48,7 @@
   content: '';
   flex: 1;
   min-width: 2rem;
-  border-bottom: 2px dotted rgba(20, 28, 23, 0.28);
+  border-bottom: 2px dotted rgba(27, 42, 32, 0.28);
   transform: translateY(-0.3em);
 }
 

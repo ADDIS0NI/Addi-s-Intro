@@ -1,18 +1,25 @@
 /* Tokens ---------------------------------------------------------------- */
 :root {
-  /* Green-bar ledger paper and the ink that prints on it */
-  --paper: #eef1ea;
-  --band: #e2e9db;
-  --ink: #141c17;
-  --ink-2: #1e2822;
-  --ink-3: #2b3730;
-  --muted: #59665d;
-  --muted-on-ink: #9caba1;
-  --rule: #c6d0c1;
-  --rule-on-ink: #34433a;
-  /* Carbon-copy blue: the approval stamp */
-  --carbon: #2b36d9;
-  --carbon-on-ink: #8b93ff;
+  /* Cream ledger paper, deep green ink */
+  --paper: #f6f0e3;
+  --band: #ece4d0;
+  --card: #fcf8ef;
+  --ink: #1b2a20;
+  --ink-2: #233328;
+  --ink-3: #304236;
+  --muted: #6a6352;
+  --muted-on-ink: #b5bda8;
+  --rule: #ddd3bd;
+  --rule-on-ink: #3b4c3f;
+  /* Brick red: the approval stamp and main accent */
+  --carbon: #b3352b;
+  --carbon-deep: #7e2119;
+  --carbon-on-ink: #f19283;
+  --carbon-rgb: 179, 53, 43;
+  /* Leaf green: live, done, healthy */
+  --green: #2f6b45;
+  --green-soft: #dde7d3;
+  --green-on-ink: #8fc79f;
   /* Pending / needs attention */
   --amber: #b87909;
   --amber-soft: #f3e3bf;
@@ -59,6 +66,7 @@ html.is-locked {
 }
 
 html {
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -292,15 +300,36 @@ html.has-cursor input[type='range'] {
   transition: transform 0.55s var(--ease-out);
 }
 
-.btn:hover::before,
 .btn:focus-visible::before {
   transform: translateY(0);
 }
 
-.btn:hover,
 .btn:focus-visible {
   color: var(--paper);
   border-color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn:hover {
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+}
+
+/* Touch screens: a quick press instead of a hover fill */
+.btn {
+  transition:
+    color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    scale 0.25s var(--ease-out);
+}
+@media (hover: none) {
+  .btn:active {
+    scale: 0.96;
+  }
 }
 
 .btn-primary {
@@ -313,10 +342,15 @@ html.has-cursor input[type='range'] {
   background: var(--paper);
 }
 
-.on-ink .btn:hover,
 .on-ink .btn:focus-visible {
   color: var(--ink);
   border-color: var(--paper);
+}
+@media (hover: hover) {
+  .on-ink .btn:hover {
+    color: var(--ink);
+    border-color: var(--paper);
+  }
 }
 
 .on-ink .btn-primary {
@@ -341,6 +375,23 @@ html.has-cursor input[type='range'] {
 
 .on-ink .tag {
   border-color: var(--rule-on-ink);
+}
+
+/* Phones ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+  .section {
+    padding-block: 4.5rem;
+  }
+  .lede {
+    font-size: 1.2rem;
+  }
+  .btn {
+    height: 3.25rem;
+    padding: 0 1.35rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

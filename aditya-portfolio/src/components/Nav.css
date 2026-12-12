@@ -52,10 +52,10 @@
   gap: 0.35rem;
   padding: 0.35rem;
   border-radius: 999px;
-  background: rgba(238, 241, 234, 0.78);
+  background: rgba(246, 240, 227, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(20, 28, 23, 0.08);
+  border: 1px solid rgba(27, 42, 32, 0.08);
 }
 
 .nav-links a {
@@ -111,17 +111,17 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--carbon);
-  box-shadow: 0 0 0 0 rgba(43, 54, 217, 0.5);
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(47, 107, 69, 0.5);
   animation: pulse 2.4s infinite;
 }
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 8px rgba(43, 54, 217, 0);
+    box-shadow: 0 0 0 8px rgba(47, 107, 69, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(43, 54, 217, 0);
+    box-shadow: 0 0 0 0 rgba(47, 107, 69, 0);
   }
 }
 
@@ -218,5 +218,20 @@
   }
   .nav-name {
     display: none;
+  }
+  .nav-inner {
+    padding-block: 0.8rem;
+  }
+  .menu {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+  .menu-foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (hover: none) {
+  .nav-toggle:active {
+    scale: 0.92;
   }
 }

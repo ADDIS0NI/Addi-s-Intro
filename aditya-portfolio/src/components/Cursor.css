@@ -36,7 +36,7 @@
 }
 
 .cursor-ring.is-hover .cursor-ring-inner {
-  background: rgba(43, 54, 217, 0.08);
+  background: rgba(var(--carbon-rgb), 0.08);
 }
 
 .cursor-ring.has-label .cursor-ring-inner {

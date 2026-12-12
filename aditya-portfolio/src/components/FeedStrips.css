@@ -16,7 +16,7 @@
   z-index: 50;
   width: 22px;
   pointer-events: none;
-  background-image: radial-gradient(circle at 11px 16px, rgba(20, 28, 23, 0.13) 4.5px, transparent 5px);
+  background-image: radial-gradient(circle at 11px 16px, rgba(27, 42, 32, 0.13) 4.5px, transparent 5px);
   background-size: 22px 32px;
   background-position: 0 var(--feed);
   mix-blend-mode: multiply;
@@ -24,10 +24,10 @@
 
 .feed-left {
   left: 0;
-  border-right: 1px dashed rgba(20, 28, 23, 0.16);
+  border-right: 1px dashed rgba(27, 42, 32, 0.16);
 }
 
 .feed-right {
   right: 0;
-  border-left: 1px dashed rgba(20, 28, 23, 0.16);
+  border-left: 1px dashed rgba(27, 42, 32, 0.16);
 }

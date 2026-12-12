@@ -13,7 +13,7 @@
   border-radius: 24px;
   background:
     repeating-linear-gradient(to bottom, var(--band) 0 44px, transparent 44px 88px),
-    #f6f8f2;
+    var(--card);
   border: 1.5px solid var(--ink);
   overflow: hidden;
   touch-action: pan-y;
@@ -48,7 +48,7 @@
   color: #fff;
   font-size: 1.3rem;
   font-variation-settings: 'wdth' 118;
-  box-shadow: 0 5px 0 #1a218f;
+  box-shadow: 0 5px 0 var(--carbon-deep);
 }
 
 .token:nth-child(5n + 3):not(.token-core) {
@@ -107,7 +107,7 @@
   text-align: left;
   font-size: var(--step--1);
   font-weight: 650;
-  color: var(--carbon);
+  color: var(--green);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -120,7 +120,7 @@
 }
 
 .mx .is-col {
-  background: rgba(43, 54, 217, 0.08);
+  background: rgba(var(--carbon-rgb), 0.08);
 }
 
 .mx thead .is-col {
@@ -185,7 +185,7 @@
   border-bottom: 1px solid var(--ink);
   font-size: var(--step--1);
   font-weight: 650;
-  color: var(--carbon);
+  color: var(--green);
 }
 
 .mxm-row {

@@ -17,7 +17,7 @@ export default function VanVisual() {
     () => {
       const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, defaults: { ease: 'expo.out' } });
       tl.set('.van-route-live', { drawSVG: '0%' })
-        .set('.van-stop', { scale: 0.4, transformOrigin: '50% 50%', fill: '#c6d0c1' })
+        .set('.van-stop', { scale: 0.4, transformOrigin: '50% 50%', fill: '#ddd3bd' })
         .set('.van-doc', { autoAlpha: 0, x: 16 })
         .set('.van-review .st', { yPercent: 0 })
         .to('.van-route-live', { drawSVG: '100%', duration: 3.2, ease: 'power1.inOut' })
@@ -30,7 +30,7 @@ export default function VanVisual() {
           },
           '<',
         )
-        .to('.van-stop', { scale: 1, fill: '#2b36d9', duration: 0.4, stagger: 1.0 }, '<')
+        .to('.van-stop', { scale: 1, fill: '#b3352b', duration: 0.4, stagger: 1.0 }, '<')
         .to('.van-doc', { autoAlpha: 1, x: 0, duration: 0.6, stagger: 0.9 }, '<0.5')
         .to('.van-review .st', { yPercent: -50, duration: 0.5 }, '+=0.4')
         .to('.van-body', { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, '+=2.4')
@@ -38,7 +38,7 @@ export default function VanVisual() {
       return tl;
     },
     () => {
-      gsap.set('.van-stop', { fill: '#2b36d9' });
+      gsap.set('.van-stop', { fill: '#b3352b' });
       gsap.set('.van-review .st', { yPercent: -50 });
       gsap.set('.van-truck', { x: 430, y: 52 });
     },

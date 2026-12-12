@@ -16,7 +16,7 @@ export default function MdmVisual() {
       tl.set('.mdm-r1 .st', { yPercent: 0 })
         .set('.mdm-r3 .st', { yPercent: 0 })
         .set('.mdm-r3', { backgroundColor: 'rgba(243, 227, 191, 0)' })
-        .set('.mdm-r3 .mdm-name', { textDecorationColor: 'rgba(20, 28, 23, 0)' })
+        .set('.mdm-r3 .mdm-name', { textDecorationColor: 'rgba(27, 42, 32, 0)' })
         .set('.mdm-bar', { scaleY: 0 })
         .set('.mdm-q, .mdm-a', { autoAlpha: 0, y: 8 })
         .call(() => {
@@ -30,7 +30,7 @@ export default function MdmVisual() {
         .to('.mdm-r1 .st', { yPercent: -66.666, duration: 0.5 }, '+=0.5')
         .to('.mdm-r3 .st', { yPercent: -50, duration: 0.5 }, '<0.3')
         .to('.mdm-r3', { backgroundColor: 'rgba(243, 227, 191, 0)', duration: 0.5, ease: 'none' }, '<')
-        .to('.mdm-r3 .mdm-name', { textDecorationColor: 'rgba(20, 28, 23, 0.6)', duration: 0.3 }, '<')
+        .to('.mdm-r3 .mdm-name', { textDecorationColor: 'rgba(27, 42, 32, 0.6)', duration: 0.3 }, '<')
         .to('.mdm-q', { autoAlpha: 1, y: 0, duration: 0.5 }, '+=0.3')
         .to('.mdm-a', { autoAlpha: 1, y: 0, duration: 0.5 }, '+=0.4')
         .to(answer, { duration: 1.2, scrambleText: { text: ANSWER, chars: 'lowerCase', speed: 0.7 } })

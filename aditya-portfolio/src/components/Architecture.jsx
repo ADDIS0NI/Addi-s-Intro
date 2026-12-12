@@ -74,9 +74,9 @@ export default function Architecture() {
           .to('.arch-progress-fill', { scaleX: 1, duration: T }, 0);
 
         Object.entries(AT).forEach(([id, px]) => {
-          tl.to(`[data-node="${id}"] .arch-node-box`, { fill: '#2b36d9', stroke: '#2b36d9', duration: 0.25 }, at(px))
+          tl.to(`[data-node="${id}"] .arch-node-box`, { fill: '#b3352b', stroke: '#b3352b', duration: 0.25 }, at(px))
             .to(`[data-node="${id}"] .arch-node-label`, { fill: '#ffffff', duration: 0.25 }, at(px))
-            .to(`[data-node="${id}"] .arch-node-sub`, { fill: '#dfe2ff', duration: 0.25 }, at(px));
+            .to(`[data-node="${id}"] .arch-node-sub`, { fill: '#ffe3dd', duration: 0.25 }, at(px));
         });
 
         STEP_AT.forEach((px, i) => {

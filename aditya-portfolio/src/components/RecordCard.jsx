@@ -27,7 +27,7 @@ export default function RecordCard({ play }) {
       const countEl = card.querySelector('.record-check-count');
       const nodes = gsap.utils.toArray('.tp-node', card);
       const links = gsap.utils.toArray('.tp-link-fill', card);
-      const done = { backgroundColor: '#2b36d9', borderColor: '#2b36d9', color: '#ffffff', duration: 0.3 };
+      const done = { backgroundColor: '#2f6b45', borderColor: '#2f6b45', color: '#ffffff', duration: 0.3 };
 
       if (prefersReducedMotion()) {
         values.forEach((el) => {
