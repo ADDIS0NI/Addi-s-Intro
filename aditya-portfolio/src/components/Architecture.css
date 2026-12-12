@@ -1,0 +1,198 @@
+.arch {
+  position: relative;
+}
+
+.arch-pin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(5rem, 10vh, 7rem);
+}
+
+.arch-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.45fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.arch-title {
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.arch-steps {
+  display: grid;
+  min-height: 11rem;
+}
+
+.arch-step {
+  grid-area: 1 / 1;
+}
+
+.arch-step .h-sub {
+  margin: 0.5rem 0 0.6rem;
+}
+
+.arch-step-num {
+  font-size: 0.8125rem;
+  color: var(--carbon-on-ink);
+}
+
+.arch-progress {
+  height: 3px;
+  margin-top: 1.5rem;
+  background: var(--rule-on-ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.arch-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--carbon-on-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Diagram ----------------------------------------------------------------- */
+.arch-diagram svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.arch-route-base {
+  fill: none;
+  stroke: var(--rule-on-ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.arch-route-live {
+  fill: none;
+  stroke: var(--carbon-on-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-node-box {
+  fill: var(--ink-2);
+  stroke: var(--rule-on-ink);
+  stroke-width: 1.5;
+}
+
+.arch-node-label {
+  fill: var(--paper);
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 100;
+}
+
+.arch-node-sub {
+  fill: var(--muted-on-ink);
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-variation-settings: 'wdth' 92;
+}
+
+.arch-packet-halo {
+  fill: rgba(139, 147, 255, 0.22);
+}
+
+.arch-packet-core {
+  fill: #fff;
+  stroke: var(--carbon);
+  stroke-width: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-packet {
+    display: none;
+  }
+}
+
+/* Small screens and reduced motion: a plain numbered list ------------------- */
+.arch-list-wrap {
+  display: none;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.arch-list-line {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: var(--rule-on-ink);
+}
+
+.arch-list-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--carbon-on-ink);
+  transform-origin: 50% 0;
+}
+
+.arch-list-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.arch-list-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-2rem + 0.1rem);
+  top: 0.3rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--carbon-on-ink);
+}
+
+.arch-list-item .h-sub {
+  margin: 0.3rem 0 0.4rem;
+}
+
+@media (max-width: 1023px) {
+  .arch-pin {
+    min-height: 0;
+    padding-block: clamp(5rem, 12vw, 8rem);
+  }
+  .arch-inner {
+    grid-template-columns: 1fr;
+  }
+  .arch-steps,
+  .arch-progress,
+  .arch-diagram {
+    display: none;
+  }
+  .arch-list-wrap {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .arch-steps,
+  .arch-progress {
+    display: none;
+  }
+  .arch-list-wrap {
+    display: block;
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+  .arch-list {
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .arch-list-line,
+  .arch-list-item::before {
+    display: none;
+  }
+}

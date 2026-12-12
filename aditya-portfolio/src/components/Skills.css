@@ -1,0 +1,234 @@
+.skills-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* The pile ---------------------------------------------------------------- */
+.pile {
+  position: relative;
+  height: clamp(300px, 40vh, 400px);
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(to bottom, var(--band) 0 44px, transparent 44px 88px),
+    #f6f8f2;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.token {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 2.9rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 104;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 4px 0 var(--ink);
+  will-change: transform;
+}
+
+.token-core {
+  height: 3.6rem;
+  padding: 0 1.5rem;
+  background: var(--carbon);
+  border-color: var(--carbon);
+  color: #fff;
+  font-size: 1.3rem;
+  font-variation-settings: 'wdth' 118;
+  box-shadow: 0 5px 0 #1a218f;
+}
+
+.token:nth-child(5n + 3):not(.token-core) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The matrix -------------------------------------------------------------- */
+.mx-scroll {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mx {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.mx th,
+.mx td {
+  padding: 0.6rem 0.75rem;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.25s, opacity 0.25s;
+}
+
+.mx thead th {
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 100;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.mx-corner,
+.mx-skill {
+  text-align: left !important;
+}
+
+.mx-skill {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.mx-group th {
+  padding-top: 1.6rem;
+  text-align: left;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--carbon);
+  border-bottom: 1px solid var(--ink);
+}
+
+.mx tbody tr:not(.mx-group):hover {
+  background: var(--band);
+}
+
+.mx tbody tr:not(.mx-group):hover .mx-skill {
+  background: var(--band);
+}
+
+.mx .is-col {
+  background: rgba(43, 54, 217, 0.08);
+}
+
+.mx thead .is-col {
+  color: var(--carbon);
+}
+
+.mx tr.is-dim {
+  opacity: 0.28;
+}
+
+.mx-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--ink);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+.mx td.is-col .mx-dot {
+  background: var(--carbon);
+}
+
+.skills-also {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.skills-also span {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .skills-head {
+    grid-template-columns: 1fr;
+  }
+  .token {
+    height: 2.5rem;
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+  }
+  .token-core {
+    height: 3rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Phone list ------------------------------------------------------------------ */
+.mx-mobile {
+  display: none;
+  margin-top: 2.5rem;
+}
+
+.mxm-group + .mxm-group {
+  margin-top: 2rem;
+}
+
+.mxm-title {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--carbon);
+}
+
+.mxm-row {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mxm-skill {
+  font-weight: 600;
+}
+
+.mxm-used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.mxm-used .tag {
+  height: 1.6rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .mx-scroll {
+    display: none;
+  }
+  .mx-mobile {
+    display: block;
+  }
+  .pile {
+    height: 560px;
+  }
+  .token {
+    height: 2.2rem;
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .token-core {
+    height: 2.7rem;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+}

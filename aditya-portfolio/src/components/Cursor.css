@@ -1,0 +1,61 @@
+.cursor {
+  pointer-events: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--carbon);
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.cursor-ring-inner {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--carbon);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.cursor-ring.is-hover .cursor-ring-inner {
+  background: rgba(43, 54, 217, 0.08);
+}
+
+.cursor-ring.has-label .cursor-ring-inner {
+  background: var(--carbon);
+  border-color: var(--carbon);
+}
+
+.cursor-label {
+  grid-area: 1 / 1;
+  position: relative;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 650;
+  font-variation-settings: 'wdth' 110;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor-ring.has-label .cursor-label {
+  opacity: 1;
+}

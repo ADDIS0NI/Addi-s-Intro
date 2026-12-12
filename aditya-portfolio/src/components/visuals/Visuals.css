@@ -1,0 +1,571 @@
+/* Shared window chrome ------------------------------------------------------ */
+.vf {
+  border-radius: 18px;
+  background: #f8faf5;
+  border: 1.5px solid var(--ink);
+  box-shadow: 14px 14px 0 var(--ink);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.vf-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.vf-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.vf-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+
+.vf-title {
+  font-weight: 700;
+  font-variation-settings: 'wdth' 106;
+}
+
+.vf-meta {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.vf-body {
+  padding: 1rem;
+  min-height: 330px;
+}
+
+.v-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+/* Chips that roll between states */
+.vchip-clip {
+  display: inline-block;
+  height: 1.6rem;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.st {
+  display: flex;
+  flex-direction: column;
+}
+
+.vchip {
+  display: inline-flex;
+  align-items: center;
+  height: 1.6rem;
+  padding: 0 0.6rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.vchip-draft {
+  background: var(--band);
+  color: var(--muted);
+}
+
+.vchip-pending {
+  background: var(--amber-soft);
+  color: #7a5005;
+}
+
+.vchip-warn {
+  background: var(--amber);
+  color: #fff;
+}
+
+.vchip-ok {
+  background: var(--carbon);
+  color: #fff;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.bubble-me {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-bot {
+  background: var(--band);
+  border-bottom-left-radius: 4px;
+}
+
+/* MDM Hub ------------------------------------------------------------------- */
+.mdm-list {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mdm-row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mdm-row:last-child {
+  border-bottom: 0;
+}
+
+.mdm-type {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.mdm-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+}
+
+.mdm-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mdm-chart {
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.mdm-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 84px;
+}
+
+.mdm-bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+}
+
+.mdm-bar:nth-child(6) {
+  background: var(--carbon);
+}
+
+.mdm-chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.mdm-a {
+  min-height: 2.6rem;
+}
+
+/* Van operations ------------------------------------------------------------ */
+.van-map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(20, 28, 23, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(20, 28, 23, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper);
+}
+
+.van-route-base {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 3;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+
+.van-route-live {
+  fill: none;
+  stroke: var(--carbon);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.van-stop {
+  fill: var(--carbon);
+  stroke: #f8faf5;
+  stroke-width: 3;
+}
+
+.van-truck rect {
+  fill: var(--ink);
+}
+
+.van-truck .van-cab {
+  fill: var(--paper);
+}
+
+.van-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 0.9rem;
+}
+
+.van-docs {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.van-doc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.van-doc-icon {
+  width: 14px;
+  height: 17px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px 6px 2px 2px;
+}
+
+.van-doc-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.van-doc-meta {
+  font-size: 0.7rem;
+  color: var(--carbon);
+  white-space: nowrap;
+}
+
+.van-review {
+  text-align: right;
+}
+
+/* DriveConnect -------------------------------------------------------------- */
+.drive-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
+}
+
+.drive-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.drive-file {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.drive-icon {
+  width: 26px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.drive-folder .drive-icon {
+  border-radius: 2px 8px 4px 4px;
+  background: var(--band);
+  border: 1.5px solid var(--ink);
+}
+
+.drive-sheet .drive-icon {
+  background: #1f7a4d;
+}
+
+.drive-slides .drive-icon {
+  background: var(--amber);
+}
+
+.drive-upload .drive-icon {
+  background: var(--carbon);
+}
+
+.drive-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drive-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--band);
+  overflow: hidden;
+}
+
+.drive-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--carbon);
+  transform-origin: 0 50%;
+}
+
+.drive-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.drive-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.drive-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
+}
+
+.drive-typing {
+  display: inline-flex;
+  gap: 4px;
+  width: max-content;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: var(--band);
+}
+
+.drive-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 1s infinite ease-in-out;
+}
+
+.drive-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.drive-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+
+/* MailStream ---------------------------------------------------------------- */
+.mail-tabs {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mail-tab {
+  padding: 0.4rem 0.8rem 0.6rem;
+  font-weight: 650;
+}
+
+.mail-tab-ink {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 60px;
+  border-radius: 3px;
+  background: var(--carbon);
+}
+
+.mail-lists {
+  position: relative;
+  min-height: 236px;
+}
+
+.mail-list {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.mail-list-sent {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mail-row {
+  display: grid;
+  grid-template-columns: auto 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mail-avatar {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mail-from {
+  font-weight: 650;
+}
+
+.mail-subject {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-compose {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0;
+  width: min(80%, 300px);
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--ink);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mail-field {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.8rem;
+}
+
+.mail-lines {
+  display: grid;
+  gap: 5px;
+  padding: 0.3rem 0;
+}
+
+.mail-lines i {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--band);
+}
+
+.mail-lines i:last-child {
+  width: 60%;
+}
+
+.mail-send {
+  justify-self: end;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--carbon);
+  color: #fff;
+  font-weight: 650;
+  font-size: 0.78rem;
+}
+
+.mail-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  translate: -50% 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.8rem;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .vf {
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .mdm-bottom,
+  .drive-body,
+  .van-panel {
+    grid-template-columns: 1fr;
+  }
+  .van-review {
+    text-align: left;
+  }
+  .mail-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mail-from {
+    display: none;
+  }
+}

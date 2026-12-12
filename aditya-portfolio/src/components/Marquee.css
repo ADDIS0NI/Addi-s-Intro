@@ -1,0 +1,53 @@
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(1.2rem, 2.5vw, 2rem);
+  border-block: 1px solid var(--rule);
+}
+
+.marquee-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--rule-on-ink);
+}
+
+.mq-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.6vw, 2.4rem);
+  padding-right: clamp(1.2rem, 2.6vw, 2.4rem);
+  font-size: clamp(2.4rem, 6.2vw, 5.6rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Alternate condensed and expanded cuts for rhythm */
+.mq-narrow {
+  font-variation-settings: 'wdth' 64, 'wght' 760;
+}
+
+.mq-wide {
+  font-variation-settings: 'wdth' 122, 'wght' 860;
+}
+
+.mq-sep {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 3px;
+  background: var(--carbon);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track > :nth-child(n + 16) {
+    display: none;
+  }
+}

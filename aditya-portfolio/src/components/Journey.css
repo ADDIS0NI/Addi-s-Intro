@@ -1,0 +1,133 @@
+.jr-wrap {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.jr-line {
+  position: absolute;
+  left: calc(13rem + 0.5rem);
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  background: var(--rule);
+}
+
+.jr-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--carbon);
+  transform-origin: 50% 0;
+}
+
+.jr-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 3rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.jr-dot {
+  position: absolute;
+  left: calc(13rem + 0.5rem - 7px);
+  top: 0.45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 2.5px solid var(--carbon);
+  transform: rotate(45deg);
+}
+
+.jr-item:first-child .jr-dot {
+  background: var(--carbon);
+}
+
+.jr-when {
+  font-size: 1rem;
+  font-weight: 650;
+  font-variation-settings: 'wdth' 90;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jr-title {
+  font-size: var(--step-2);
+  line-height: 1.1;
+  font-weight: 750;
+  font-variation-settings: 'wdth' 108;
+  letter-spacing: -0.01em;
+}
+
+.jr-org {
+  margin: 0.3rem 0 0.9rem;
+  color: var(--carbon);
+  font-weight: 600;
+}
+
+.jr-points {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.jr-points li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.jr-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.45rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* Recognition --------------------------------------------------------------- */
+.recog {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 2px solid var(--ink);
+}
+
+.recog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.recog-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.recog-what {
+  font-weight: 650;
+  font-variation-settings: 'wdth' 100;
+}
+
+.recog-detail {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .jr-line {
+    left: 7px;
+  }
+  .jr-dot {
+    left: 0;
+  }
+  .jr-item {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding-left: 2.2rem;
+  }
+}

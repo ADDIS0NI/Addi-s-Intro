@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#141C17"/>
+  <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#2B36D9" stroke-width="3" transform="rotate(-8 32 32)"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="24" fill="#EEF1EA">AS</text>
+</svg>

@@ -1,0 +1,231 @@
+.lab-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.lab-panel {
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: #f8faf5;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.lab-label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+
+.lab-input {
+  width: 100%;
+  height: clamp(3.6rem, 6vw, 4.6rem);
+  padding: 0 1.2rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lab-input:focus {
+  outline: none;
+  border-color: var(--carbon);
+  box-shadow: 0 0 0 4px rgba(43, 54, 217, 0.15);
+}
+
+.lab-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.lab-sample {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8125rem;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.lab-sample:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Fixed height so the page below never jumps while typing */
+.lab-grams {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.3rem;
+  height: 4.6rem;
+  overflow: hidden;
+  margin: 1.4rem 0;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: var(--band);
+}
+
+.lab-gram {
+  display: inline-grid;
+  place-items: center;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 5px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-size: 0.78rem;
+  white-space: pre;
+}
+
+.lab-gram-more {
+  align-self: center;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.lab-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 650;
+}
+
+.lab-threshold {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lab-threshold input {
+  width: 8rem;
+  accent-color: var(--carbon);
+}
+
+.lab-results {
+  display: grid;
+}
+
+.lab-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 3.4rem 5.4rem 8.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  background: #f8faf5;
+}
+
+.lab-name {
+  font-weight: 600;
+  font-variation-settings: 'wdth' 96;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lab-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--band);
+  overflow: hidden;
+}
+
+.lab-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--muted);
+  transform-origin: 0 50%;
+  transition: transform 0.55s var(--ease-out), background-color 0.3s;
+}
+
+.lab-score,
+.lab-dist {
+  font-size: 0.8125rem;
+  text-align: right;
+  color: var(--muted);
+}
+
+.lab-flag {
+  justify-self: end;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  background: var(--band);
+  color: var(--muted);
+}
+
+.lab-result.is-dup .lab-bar-fill {
+  background: var(--amber);
+}
+
+.lab-result.is-dup .lab-score {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.lab-result.is-dup .lab-flag {
+  background: var(--amber-soft);
+  color: #7a5005;
+}
+
+.lab-verdict {
+  margin-top: 1.2rem;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 98;
+  min-height: 3em;
+}
+
+@media (max-width: 900px) {
+  .lab-head {
+    grid-template-columns: 1fr;
+  }
+  .lab-panel {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-result {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.4rem;
+  }
+  .lab-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lab-score {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lab-dist {
+    display: none;
+  }
+  .lab-flag {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .lab-results-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

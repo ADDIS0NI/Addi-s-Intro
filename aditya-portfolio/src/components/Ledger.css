@@ -1,0 +1,77 @@
+.ledger {
+  padding-top: 0;
+}
+
+.ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.ledger-head .body-text {
+  max-width: 26ch;
+}
+
+.ledger-table {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+/* Green-bar paper: every other row gets the band */
+.ledger-row:nth-child(odd) {
+  background: var(--band);
+}
+
+.ledger-row dt {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  font-variation-settings: 'wdth' 96;
+}
+
+/* Dotted leader running to the figure */
+.ledger-row dt::after {
+  content: '';
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted rgba(20, 28, 23, 0.28);
+  transform: translateY(-0.3em);
+}
+
+.ledger-row dd {
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  line-height: 1;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 70;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ledger-suffix {
+  color: var(--carbon);
+}
+
+@media (max-width: 640px) {
+  .ledger-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .ledger-row dt::after {
+    display: none;
+  }
+}
